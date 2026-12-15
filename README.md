@@ -1,28 +1,21 @@
-# The Product Photo Prompt Formula
+# Product Photo Prompt Formula
 
 [![make.fun](https://make.fun/badge/u-namduong-dev1809-the-product-photo-prompt-formula-2bd07c9b.svg)](https://make.fun/bounty/u-namduong-dev1809-the-product-photo-prompt-formula-2bd07c9b)
 [![rank](https://make.fun/badge/u-namduong-dev1809-the-product-photo-prompt-formula-2bd07c9b/tryaomembe-source/product-photo-akun2/rank.svg)](https://make.fun/bounty/u-namduong-dev1809-the-product-photo-prompt-formula-2bd07c9b/leaderboard)
 [![reward](https://make.fun/badge/u-namduong-dev1809-the-product-photo-prompt-formula-2bd07c9b/tryaomembe-source/product-photo-akun2/reward.svg)](https://make.fun/bounty/u-namduong-dev1809-the-product-photo-prompt-formula-2bd07c9b)
 
-One reusable prompt formula that turns any small product into a studio-grade
-e-commerce photo. Every photographic decision is locked into a named slot
-with a concrete default — surface, lighting, background, camera angle, lens,
-and style — so the seller never has to guess. To reuse it, swap only the
-`PRODUCT` slot plus one detail and keep the rest unchanged. A filled example
-(a matte sage ceramic mug) shows exactly how the slots resolve into a
-shootable scene.
+One reusable fill-in prompt formula that turns any small product into a
+studio-quality e-commerce photo, plus one filled example.
+
+## How it works
+
+`main.py` writes the entry text to `/output/entry.txt`. The formula locks
+surface, lighting, background, angle, lens and style as named slots with
+concrete defaults, so a seller swaps only the product and one detail.
+The filled example resolves the slots on an amber glass serum bottle.
 
 ## Run
 
-```bash
-python3 main.py
+```sh
+mkdir -p /output && python3 main.py && cat /output/entry.txt
 ```
-
-Writes the entry text to `entry.txt` inside the directory named by the
-`MAKEFUN_OUTPUT_DIR` environment variable (default `/output`), creating the
-directory if needed, and prints the text with its character and word counts.
-The entry stays under 120 words and within the 780-character limit.
-
-## License
-
-MIT — see [LICENSE](LICENSE).

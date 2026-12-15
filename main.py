@@ -1,36 +1,23 @@
-#!/usr/bin/env python3
-"""Product Photo Prompt Formula — Akun 2 entry generator.
-
-Writes one reusable studio product-photo prompt formula (fill-in
-template plus a filled example) to entry.txt.
-"""
-
-import os
-from pathlib import Path
+"""Product Photo Prompt Formula: locked-slot studio template plus example."""
 
 ENTRY = (
-    "Studio product photo of [PRODUCT: ___] on [SURFACE: matte white acrylic], "
-    "[LIGHTING: large softbox upper-left, gentle fill right, soft shadow], "
-    "[BACKGROUND: seamless warm-white, copy space for cropping], "
-    "[ANGLE: 45-degree three-quarter, level with product, centered], "
-    "[LENS: 85mm, f/8, sharp readable label, true color], "
-    "[STYLE: clean e-commerce hero, no hands, no random props]. "
-    "Swap only PRODUCT + one detail; keep the rest. "
-    "Example: studio product photo of a matte sage ceramic mug with speckled "
-    "glaze, handle right, centered on matte white acrylic, softbox upper-left, "
-    "gentle fill right, soft shadow beneath, seamless warm-white background, "
-    "copy space above, 45-degree three-quarter "
-    "angle, 85mm f/8, sharp glaze detail, clean e-commerce hero, no hands."
+    "FORMULA (swap only PRODUCT + ONE DETAIL; keep all locked slots): "
+    "Studio e-commerce hero photo of [PRODUCT: ___] with [ONE DETAIL: ___], "
+    "centred, filling 70% of a vertical 4:5 frame, on [SURFACE: matte "
+    "pale-grey stone slab]; [LIGHTING: large softbox upper-left, white bounce "
+    "card right, one soft shadow]; [BACKGROUND: seamless warm-white sweep, "
+    "copy space above]; [ANGLE: eye-level three-quarter, label square to "
+    "camera]; [LENS: 100mm macro, f/8, tack-sharp, true colours]; "
+    "[STYLE: clean premium listing, photoreal]; no hands, props, added "
+    "text, glare or distortion. EXAMPLE: amber glass serum dropper bottle, "
+    "black pipette cap, cream label facing camera, three clear gel drops "
+    "beside its base on the grey slab."
 )
 
 
 def main() -> None:
-    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    output_dir.mkdir(parents=True, exist_ok=True)
-    (output_dir / "entry.txt").write_text(ENTRY, encoding="utf-8")
-    print(ENTRY)
-    print(f"characters: {len(ENTRY)}")
-    print(f"words: {len(ENTRY.split())}")
+    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
+        handle.write(ENTRY)
 
 
 if __name__ == "__main__":
